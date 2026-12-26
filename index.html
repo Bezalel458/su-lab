@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Augustine Wisely Bezalel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#F7F5F0;--panel:#FFFFFF;--ink:#15171C;--muted:#6B6F76;--rule:#DCD7CD;
+  --accent:#0E6F74;--accent-2:#C2572B;
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1113;--panel:#15181B;--ink:#E9E7E2;--muted:#8E949C;
+    --rule:#262A2F;--accent:#4FB3B8;--accent-2:#E08A5B;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1113;--panel:#15181B;--ink:#E9E7E2;--muted:#8E949C;
+  --rule:#262A2F;--accent:#4FB3B8;--accent-2:#E08A5B;color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:clamp(24px,5vw,48px);
+  line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(20px,3.4vw,32px)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-size:clamp(26px,5.2vw,40px);line-height:1.08;margin:6px 0 0;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.standfirst{margin:10px 0 0;max-width:58ch;color:var(--muted);font-size:clamp(14px,1.9vw,16px)}
+.standfirst b{color:var(--ink);font-weight:500}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:clamp(14px,2.4vw,20px)}
+.panel-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.tag{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;color:var(--paper);background:var(--ink);padding:2px 6px;border-radius:2px}
+.panel-head h2{margin:0;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-family:var(--mono)}
+.plot{position:relative;width:100%;aspect-ratio:16/8;max-width:100%;min-height:210px}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.node{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:8px 9px;margin:0;cursor:pointer;
+  font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--muted);white-space:nowrap;border-radius:3px;transition:color .18s ease}
+.node:hover{color:var(--ink)}
+.node[aria-current="true"]{color:var(--accent);font-weight:500}
+.node:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;margin-top:14px}
+.legend .k{font-family:var(--mono);font-size:12px;color:var(--accent-2);white-space:nowrap}
+.legend h3{margin:0;font-size:clamp(15px,2.2vw,17px);font-weight:600;letter-spacing:-.01em}
+.legend p{grid-column:2;margin:2px 0 0;font-size:14.5px;color:var(--muted);max-width:60ch;min-width:0}
+.legend p em{color:var(--ink);font-style:normal;font-weight:500}
+.bring{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.bring li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;font-size:14.5px;min-width:0}
+.bring span{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.08em}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:4px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+footer a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+footer a:hover{border-bottom-color:var(--accent)}
+.mail{display:inline-flex;align-items:center;gap:8px}
+.mail code{font-family:var(--mono);font-size:12.5px;color:var(--ink);user-select:all}
+.copy{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:none;border:1px solid var(--rule);
+  color:var(--muted);padding:3px 7px;border-radius:2px;cursor:pointer}
+.copy:hover{color:var(--ink);border-color:var(--muted)}
+nav{display:flex;gap:2px;border-bottom:1px solid var(--rule);margin-top:4px}
+nav button{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:none;border:0;
+  border-bottom:2px solid transparent;color:var(--muted);padding:8px 2px;margin-right:22px;cursor:pointer;transition:color .16s ease}
+nav button:hover{color:var(--ink)}
+nav button[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent-2)}
+nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.page{display:flex;flex-direction:column;gap:clamp(20px,3.4vw,32px)}
+.page[hidden]{display:none}
+.tracks{display:grid;gap:0}
+.track{border-top:1px solid var(--rule)}
+.track:first-child{border-top:0}
+.track>button{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;background:none;border:0;
+  padding:13px 0;margin:0;cursor:pointer;text-align:left;color:inherit;font-family:inherit}
+.track>button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.track .num{font-family:var(--mono);font-size:11px;color:var(--accent-2);letter-spacing:.08em}
+.track .ttl{font-size:clamp(15px,2.3vw,18px);font-weight:600;letter-spacing:-.012em;min-width:0;line-height:1.3}
+.track .sting{display:block;margin-top:3px;font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0}
+.track[data-open="true"] .sting{color:var(--ink)}
+.track .chev{font-family:var(--mono);font-size:13px;color:var(--muted);transition:transform .2s ease}
+.track[data-open="true"] .chev{transform:rotate(45deg)}
+.track[data-open="true"] .ttl{color:var(--accent)}
+.body{display:none;padding:0 0 15px 0;margin-left:28px}
+.track[data-open="true"] .body{display:block}
+.body p{margin:0 0 9px;font-size:14.5px;color:var(--muted);max-width:62ch}
+.body p:last-child{margin-bottom:0}
+.body em{color:var(--ink);font-style:normal;font-weight:500}
+.body .why{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--accent);border-left:2px solid var(--rule);padding-left:10px}
+.cite{font-family:var(--mono);font-size:11px;line-height:1.55;color:var(--muted);margin:0 0 14px;max-width:70ch}
+.cite i{color:var(--ink);font-style:normal}
+.qfig{position:relative;width:100%;aspect-ratio:16/5.4;min-height:148px;margin-bottom:4px}
+.qfig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.capwrap{position:relative;width:100%;aspect-ratio:16/7;min-height:200px}
+.capwrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.controls{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:14px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+.seg button{font-family:var(--mono);font-size:11px;letter-spacing:.06em;background:none;border:0;color:var(--muted);padding:8px 11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.hint{font-family:var(--mono);font-size:11.5px;color:var(--accent-2);letter-spacing:.02em;flex-basis:100%;min-height:1.4em}
+.mine{margin:0 0 13px;font-size:14px;color:var(--muted);max-width:62ch;border-left:2px solid var(--accent-2);padding-left:11px}
+.mine b{color:var(--ink);font-weight:500}
+.eq{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.02em}
+.prose p{margin:0 0 9px;font-size:14.5px;max-width:64ch}
+.prose p:last-child{margin-bottom:0}
+.prose p.lead{font-size:14.5px;font-weight:400;letter-spacing:0}
+.prose strong{font-weight:500}
+.caveat{font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:var(--muted);margin:11px 0 0;max-width:66ch}
+@media (max-width:520px){
+  .legend{grid-template-columns:1fr;gap:2px}
+  .legend p{grid-column:1}
+  .node{font-size:10px;padding:7px}
+  nav button{margin-right:16px;font-size:10px}
+  .body{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">for a/prof su xinyi &middot; co-director, cipeh &middot; imcb, a*star</p>
+    <h1>Augustine Wisely Bezalel</h1>
+    <p class="standfirst" id="sf">Three questions I came away with from the RPE cell therapy work, and where I could contribute.</p>
+  </header>
+  <nav>
+    <button data-p="1" aria-current="true">01 · what i'd contribute</button>
+    <button data-p="2">02 · how i read your result</button>
+    <button data-p="3">03 · what i've done</button>
+  </nav>
+  <div class="page" id="p1">
+  <section class="panel">
+    <div class="panel-head"><span class="tag">A</span><h2>three questions, after reading closely · tap one</h2></div>
+    <p class="cite">from <i>Development of a biodegradable smooth-surface microcarrier for retinal pigment epithelial cell expansion and maturation</i>, Liu, Wong, Parikh, Li, Al-Mubaarak, Liu, Yang, Bhargava, Li, Loh &amp; Su, Biomaterials 327:123742, 2026 &nbsp;&middot;&nbsp; with the RPE transplantation review in Stem Cell Research &amp; Therapy 17(1), 2026, and the ZO-1/2 knockout work in iScience 28(11), 2025.</p>
+    <div class="qfig"><canvas id="qf" aria-label="schematic of the selected question" role="img"></canvas></div>
+    <div class="tracks">
+
+      <div class="track" data-open="true">
+        <button aria-expanded="true"><span class="num">01</span><span class="ttl">RPE cells show comparable adhesion and growth on microcarriers as on 2D plates.<span class="sting">that is an equivalence claim, and a non-significant difference does not establish it.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>This is the result the whole scalability argument rests on. If microcarrier-grown RPE matches plate-grown RPE, the 3D system is a drop-in replacement; if it does not, everything downstream inherits the gap.</p>
+          <p>The statistical point is that <em>&ldquo;no significant difference&rdquo; and &ldquo;equivalent&rdquo; are different claims and need different tests</em>. A conventional t-test is built to detect a difference, so failing to find one can mean the two really are alike, or simply that the experiment was too small to tell. At the replicate counts normal in cell biology, often three, the second explanation is usually the live one.</p>
+          <p>The tool that answers the actual question is an equivalence test, two one-sided tests against a pre-specified margin: you decide beforehand what size of difference would matter biologically, say 20 per cent of yield, and then ask whether the confidence interval fits inside it. The next tab runs this. At n = 3 a true 30 per cent shortfall comes out non-significant, so the naive reading calls it comparable, while the equivalence test correctly reports that nothing has been established either way.</p>
+          <p>I am not suggesting the microcarrier result is wrong. I think it is probably right. The point is that stating it as an equivalence test with a named margin would make it much harder to argue with, which matters for a platform claim.</p>
+          <p class="why">the central claim is an equivalence, and equivalence has its own test.</p>
+        </div>
+      </div>
+
+      <div class="track">
+        <button aria-expanded="false"><span class="num">02</span><span class="ttl">The review names long-term survival, integration and RPE bioenergetics as open gaps.<span class="sting">survival is a denominator problem, and it quietly breaks every dose-response curve.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>Naming unresolved problems in a review is more useful than it sounds, because it sets what the next experiments have to measure.</p>
+          <p>The one I find most interesting is survival, because it sits underneath everything else as a measurement problem. <em>If only a fraction of transplanted cells survive, and that fraction varies between animals, then functional outcome plotted against injected dose is not a dose-response curve at all</em>, it is a mixture of a true dose-response and uncontrolled variation in engraftment. A flat curve can mean the therapy does not scale with dose, or that the surviving population saturated long before the injected one did.</p>
+          <p>Separating them needs surviving cell number measured per animal rather than inferred, so that outcome can be regressed on cells actually present. That is harder experimentally and much more informative, and the transcriptomic and imaging approaches the review proposes are exactly what would supply it.</p>
+          <p class="why">measuring the denominator turns a confounded curve into an interpretable one.</p>
+        </div>
+      </div>
+
+      <div class="track">
+        <button aria-expanded="false"><span class="num">03</span><span class="ttl">Single ZO-1 and ZO-2 knockouts showed no overt phenotype; the double knockout degenerated.<span class="sting">the redundancy reading is almost certainly right. it is also the harder one to prove.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>The contrast is striking and the interpretation, that ZO-1 and ZO-2 compensate for one another at the blood-retinal barrier, is the natural one and fits the tight junction literature.</p>
+          <p>It rests on the same asymmetry as the first question. <em>The double knockout result is a positive finding and carries its own evidence; the single knockout result is a negative one and its strength depends entirely on how hard you looked.</em> A single knockout with a mild phenotype, say 10 per cent retinal thinning, would look like no phenotype at the group sizes these experiments typically use.</p>
+          <p>What would settle it is quantitative rather than categorical: thickness, barrier permeability and YAP levels measured continuously in all four genotypes, with the single knockouts bounded rather than called negative. If a small single knockout effect exists, that is itself informative about how complete the redundancy is, and a bounded estimate says something even when it does not reach significance.</p>
+          <p class="why">a bounded negative is worth more than a categorical one, and costs nothing extra.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="panel prose">
+    <div class="panel-head"><span class="tag">B</span><h2>why this group</h2></div>
+    <p class="lead">I am a 2026 biomedical engineering graduate working in R&amp;D at Siemens Healthineers. Your group is the one place in this centre where the work is cell therapy rather than population imaging, and I am drawn to it because the measurement problems are harder and less settled.</p>
+    <p class="lead">I should be straightforward that my background is quantitative rather than wet lab: an automated FSL and Luigi diffusion pipeline at University Medical Center Groningen, and a final-year thesis estimating subject-specific haemodynamic response functions in ADNI. I would be useful on the analysis, imaging and statistics side from day one, and I would need teaching at the bench.</p>
+  </section>
+  </div>
+  <div class="page" id="p2" hidden>
+  <section class="panel">
+    <div class="panel-head"><span class="tag">C</span><h2>comparable, or just too small to tell?</h2></div>
+    <p class="mine"><b>RPE yield on microcarriers against 2D plates.</b> The equivalence margin is fixed at &plusmn;20%: a difference smaller than that is agreed in advance not to matter. Watch the two tests disagree. <span class="eq">equivalent &hArr; the whole 90% CI fits inside &plusmn;20%</span></p>
+    <div class="capwrap"><canvas id="cap" aria-label="simulated equivalence test of RPE yield on microcarriers against 2D plates" role="img"></canvas></div>
+    <div class="controls">
+      <span class="seg" role="group" aria-label="replicates">
+        <button id="n-3" aria-pressed="true">n = 3</button>
+        <button id="n-6" aria-pressed="false">n = 6</button>
+        <button id="n-20" aria-pressed="false">n = 20</button>
+      </span>
+      <span class="seg" role="group" aria-label="true difference">
+        <button id="d-0" aria-pressed="false">truly identical</button>
+        <button id="d-15" aria-pressed="false">15% worse</button>
+        <button id="d-30" aria-pressed="true">30% worse</button>
+      </span>
+      <span class="hint" id="hint">n = 3 against a real 30% shortfall: the t-test finds nothing, and nothing is what you have learned.</span>
+    </div>
+    <p class="caveat">Simulation of equivalence testing, not a reanalysis of any published experiment. Yield is drawn as normal with a 15% coefficient of variation, which is ordinary for cell culture. The difference test is a two-sample t-test at 5%. Equivalence is two one-sided tests at 5%, which is the 90% confidence interval lying wholly inside the margin. The margin of 20% is illustrative; in practice it is the experimenter who decides what size of difference matters. Each setting shows one representative draw, chosen so the observed difference sits close to the true one, because the point being made is about the width of the interval rather than about sampling luck.</p>
+  </section>
+  <section class="panel prose">
+    <div class="panel-head"><span class="tag">D</span><h2>what the reading buys</h2></div>
+    <p><strong>&ldquo;Not significantly different&rdquo; is not &ldquo;the same&rdquo;.</strong> A small experiment fails to reject almost regardless of the truth, so the absence of a p-value below 0.05 carries very little information on its own.</p>
+    <p>At <strong>n = 3</strong>, the replicate count much cell biology runs on, a real 30% shortfall comes out non-significant. Read naively that reads as comparable.</p>
+    <p>The equivalence test asks the question people actually mean, and it can return a <strong>third answer</strong>: not different, not equivalent, simply uninformative. That is usually the honest verdict for a small experiment.</p>
+    <p>It costs nothing but a margin stated in advance, and it turns a claim that a reviewer can wave away into <strong>one with a number attached</strong>.</p>
+  </section>
+  </div>
+  <div class="page" id="p3" hidden>
+
+  <section class="panel">
+    <div class="panel-head"><span class="tag">E</span><h2>state space of prior work</h2></div>
+    <div class="plot">
+      <canvas id="c"></canvas>
+      <button class="node" data-i="0" aria-current="true">pipelines at scale</button>
+      <button class="node" data-i="1">networks in dementia</button>
+      <button class="node" data-i="2">bodies, no sensors</button>
+      <button class="node" data-i="3">states from signals</button>
+    </div>
+    <div class="legend">
+      <span class="k" id="k">01</span>
+      <h3 id="t">pipelines at scale</h3>
+      <p id="d">An automated FSL and Luigi diffusion-imaging pipeline at <em>UMCG Groningen</em>, run unattended across a cohort.</p>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><span class="tag">F</span><h2>what i'd bring</h2></div>
+    <ul class="bring">
+      <li><span>01</span><div>An automated FSL and Luigi diffusion pipeline at UMCG Groningen, run unattended across a cohort.</div></li>
+      <li><span>02</span><div>Subject-specific haemodynamic response estimation from noisy resting-state fMRI in ADNI.</div></li>
+      <li><span>03</span><div>Image quantification and statistics in Python and R, version controlled and documented, including the design side rather than only the analysis.</div></li>
+      <li><span>04</span><div>An honest starting point: strong on measurement and analysis, a beginner at the bench, and willing to say so.</div></li>
+    </ul>
+  </section>
+  </div>
+
+  <footer>
+    <span class="mail"><code>augustine0521@gmail.com</code><button class="copy" id="cp">copy</button></span>
+    <a href="https://www.linkedin.com/in/augustine-w-bezalel-5a985a250" target="_blank" rel="noopener">linkedin</a>
+  </footer>
+</div>
+<script>
+const DATA = [
+  {k:"01", t:"pipelines at scale",
+   d:'An automated FSL and Luigi diffusion-imaging pipeline at <em>UMCG Groningen</em>, run unattended across a cohort, relating arterial calcification to white-matter injury measured by PSMD, a continuous rater-free small-vessel-disease marker derived from DTI.'},
+  {k:"02", t:"networks in dementia",
+   d:'Final-year thesis: subject-specific haemodynamic response functions estimated from resting-state fMRI in the <em>ADNI</em> cohort, treating the vascular component of the BOLD signal as a measurement in its own right rather than a nuisance to regress away.'},
+  {k:"03", t:"bodies, no sensors",
+   d:'Gait disorders detected from Wi-Fi channel state information, nothing worn and nothing seen, validated on participants the model had never encountered. <em>IEEE SPS SIGMA grant (USD 4,000) with Dr Deepak Mishra, UNSW Sydney; submitted to ICASSP 2027</em>.'},
+  {k:"04", t:"states from signals",
+   d:'Affect from canine vocalisations (<em>41st World Veterinary Association Congress, Tokyo</em>) and a webcam gaze-tracking system for attention assessment in children with ASD (<em>finalist, NeuroDesign in HRI</em>). Hands-on MRI, PET and hybrid PET/MRI at <em>NIMHANS</em>; now in R&amp;D at <em>Siemens Healthineers</em>.'}
+];
+const SF = ["Three questions I came away with from the RPE cell therapy work, and where I could contribute.","Why <b>&ldquo;comparable&rdquo;</b> needs a different test from &ldquo;different&rdquo;.","Four years of imaging pipelines and quantitative methods."];
+
+const MONO = '"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace';
+function chip(c,x,y,w,h,label,mode){
+  c.save();
+  if(mode==="ghost"){ c.setLineDash([3,3]); c.strokeStyle=col.accent2; c.globalAlpha=.75;
+    c.strokeRect(x,y,w,h); c.setLineDash([]); c.fillStyle=col.accent2; }
+  else { c.strokeStyle=col.rule; c.strokeRect(x,y,w,h); c.fillStyle = mode==="hot"?col.accent:col.muted; }
+  c.font="10.5px "+MONO; c.textAlign="center"; c.textBaseline="middle";
+  c.fillText(label,x+w/2,y+h/2+0.5); c.restore();
+}
+function lab(c,x,y,t,color,size,align){
+  c.save(); c.font=(size||10.5)+"px "+MONO; c.textAlign=align||"left";
+  c.textBaseline="middle"; c.fillStyle=color||col.muted; c.fillText(t,x,y); c.restore();
+}
+function rng(seed){ let s=seed>>>0; return ()=>{ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; }
+function gauss(r){ let u=0,v=0; while(!u)u=r(); while(!v)v=r(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+function pear(a,b){
+  const n=a.length, ma=a.reduce((x,y)=>x+y,0)/n, mb=b.reduce((x,y)=>x+y,0)/n;
+  let sa=0,sb=0,sab=0;
+  for(let i=0;i<n;i++){ const da=a[i]-ma, db=b[i]-mb; sa+=da*da; sb+=db*db; sab+=da*db; }
+  return sab/Math.sqrt(sa*sb||1);
+}
+function hrfKern(len,TR,peak,disp){
+  const h=[];
+  for(let i=0;i<len;i++){
+    const t=i*TR;
+    const v=Math.pow(t/peak, peak*peak/(disp*disp))*Math.exp(-(t-peak)*peak/(disp*disp));
+    h.push(isFinite(v)&&v>0?v:0);
+  }
+  const s=h.reduce((x,y)=>x+y,0)||1;
+  return h.map(v=>v/s);
+}
+
+
+
+function axes(c,L,R,T,B){ c.strokeStyle=col.rule; c.lineWidth=1;
+  c.beginPath(); c.moveTo(L,B); c.lineTo(R,B); c.moveTo(L,T); c.lineTo(L,B); c.stroke(); }
+
+const qc=document.getElementById("qf"), qx=qc.getContext("2d");
+let qw=0,qh=0,qsel=0,qT=0,qm=0;
+function qResize(){ const r=fitCanvas(qc); if(r){ qw=r.width; qh=r.height; } }
+function qSelect(i){ if(i!==qsel){ qsel=i; qm=0; } }
+function qFrame(){ if(!qw) return; qT+=dt; qm=Math.min(1,qm+dt*4);
+  qx.clearRect(0,0,qw,qh); qx.globalAlpha=.25+.75*qm;
+  if(qsel===0) qEq(); else if(qsel===1) qDose(); else qKO();
+  qx.globalAlpha=1; }
+function qEq(){
+  lab(qx,qw*0.04,qh*0.13,"two different questions",col.ink,11);
+  chip(qx,qw*0.07,qh*0.34,qw*0.37,34,"is there a difference?","");
+  chip(qx,qw*0.54,qh*0.34,qw*0.37,34,"are they the same?","hot");
+  lab(qx,qw*0.07,qh*0.58,"t-test",col.muted,10.5);
+  lab(qx,qw*0.54,qh*0.58,"equivalence test",col.accent,10.5);
+  lab(qx,qw*0.04,qh*0.80,"failing the first does not answer the second",col.accent2,10.5);
+}
+function qDose(){
+  lab(qx,qw*0.04,qh*0.13,"injected is not engrafted",col.ink,11);
+  const L=qw*0.16,R=qw*0.88,B=qh*0.78,T=qh*0.28; axes(qx,L,R,T,B);
+  const rr=rng(77);
+  for(let i=0;i<34;i++){
+    const d=rr();
+    const surv=0.08+rr()*0.5;
+    const y=B-(B-T)*Math.min(1,d*surv*2.4);
+    const x=L+(R-L)*d;
+    qx.fillStyle=col.accent2; qx.globalAlpha=(.25+.75*qm)*0.55;
+    qx.beginPath(); qx.arc(x,y,3,0,Math.PI*2); qx.fill();
+  }
+  qx.globalAlpha=.25+.75*qm;
+  lab(qx,qw*0.5,qh*0.92,"cells injected",col.muted,10,"center");
+  lab(qx,qw*0.04,qh*0.22,"outcome",col.muted,10);
+  lab(qx,L+(R-L)*0.30,T+12,"scatter is survival, not dose",col.accent,10);
+}
+function qKO(){
+  lab(qx,qw*0.04,qh*0.13,"how hard did you look?",col.ink,11);
+  const names=["wild type","ZO-1 KO","ZO-2 KO","double KO"];
+  const v=[1.00,0.93,0.95,0.42];
+  const L=qw*0.12,B=qh*0.78,T=qh*0.30, bw=qw*0.15;
+  for(let i=0;i<4;i++){
+    const x=L+i*(bw*1.33);
+    qx.fillStyle=i===3?col.accent:col.rule;
+    qx.globalAlpha=(.25+.75*qm)*(i===3?0.9:0.6);
+    qx.fillRect(x,B-(B-T)*v[i],bw,(B-T)*v[i]);
+    qx.globalAlpha=.25+.75*qm;
+    lab(qx,x+bw/2,B+16,names[i],col.muted,9,"center");
+  }
+  lab(qx,qw*0.04,qh*0.23,"retinal thickness",col.muted,10);
+  lab(qx,qw*0.04,qh*0.92,"the middle two: small effect, or none? bound it.",col.accent2,10);
+}
+
+const capc=document.getElementById("cap"), cx=capc.getContext("2d");
+let cw2=0,ch2=0, NREP=3, TRUED=30;
+const CV=15, MARGIN=20;
+const TQ={4:{c90:2.132,c95:2.776},10:{c90:1.812,c95:2.228},38:{c90:1.686,c95:2.024}};
+let res={diff:0,lo:0,hi:0,t:0,sig:false,equiv:false,verdict:""};
+function recompute(){
+  const SEED={3:9071,6:17414,20:6833};
+  const r=rng(SEED[NREP]);
+  const a=[], b=[];
+  for(let i=0;i<NREP;i++){ a.push(100+gauss(r)*CV); b.push(100-TRUED+gauss(r)*CV); }
+  const mean=x=>x.reduce((p,q)=>p+q,0)/x.length;
+  const va=x=>{ const m=mean(x); return x.reduce((p,q)=>p+(q-m)*(q-m),0)/(x.length-1); };
+  const ma=mean(a), mb=mean(b);
+  const sp=Math.sqrt((va(a)+va(b))/2);
+  const se=sp*Math.sqrt(2/NREP);
+  const df=2*NREP-2;
+  const q=TQ[df];
+  const d=mb-ma;
+  const lo=d-q.c90*se, hi=d+q.c90*se;
+  const t=d/(se||1e-9);
+  const sig=Math.abs(t)>q.c95;
+  const equiv=(lo>-MARGIN)&&(hi<MARGIN);
+  let verdict;
+  if(equiv) verdict="equivalent";
+  else if(sig) verdict="different";
+  else verdict="uninformative";
+  res={diff:d,lo:lo,hi:hi,t:t,sig:sig,equiv:equiv,verdict:verdict,se:se};
+}
+function capResize(){ const r=fitCanvas(capc); if(r){ cw2=r.width; ch2=r.height; } }
+function capFrame(){
+  if(!cw2) return;
+  cx.clearRect(0,0,cw2,ch2);
+  const L=cw2*0.08,R=cw2*0.60,T=ch2*0.20,B=ch2*0.76, mid=(T+B)/2;
+  const lo=-70, hi=40;
+  const X=v=>L+(R-L)*((v-lo)/(hi-lo));
+  cx.fillStyle=col.accent; cx.globalAlpha=0.13;
+  cx.fillRect(X(-MARGIN),T,X(MARGIN)-X(-MARGIN),B-T);
+  cx.globalAlpha=1;
+  cx.strokeStyle=col.accent; cx.setLineDash([4,3]); cx.lineWidth=1.4;
+  [-MARGIN,MARGIN].forEach(function(v){
+    cx.beginPath(); cx.moveTo(X(v),T); cx.lineTo(X(v),B); cx.stroke(); });
+  cx.setLineDash([]);
+  cx.strokeStyle=col.rule; cx.lineWidth=1;
+  cx.beginPath(); cx.moveTo(X(0),T-6); cx.lineTo(X(0),B+6); cx.stroke();
+  const barY=mid;
+  const c = res.equiv?col.accent:col.accent2;
+  cx.strokeStyle=c; cx.lineWidth=3;
+  cx.beginPath(); cx.moveTo(X(Math.max(lo,res.lo)),barY); cx.lineTo(X(Math.min(hi,res.hi)),barY); cx.stroke();
+  cx.lineWidth=2;
+  [res.lo,res.hi].forEach(function(v){
+    const x=X(Math.max(lo,Math.min(hi,v)));
+    cx.beginPath(); cx.moveTo(x,barY-9); cx.lineTo(x,barY+9); cx.stroke(); });
+  cx.fillStyle=c;
+  cx.beginPath(); cx.arc(X(Math.max(lo,Math.min(hi,res.diff))),barY,5.5,0,Math.PI*2); cx.fill();
+  axes(cx,L,R,T,B);
+  lab(cx,L,T-12,"90% confidence interval for the difference",col.muted,10);
+  lab(cx,(L+R)/2,B+24,"microcarrier yield minus 2D yield (%)",col.muted,10,"center");
+  lab(cx,X(0),B+10,"0",col.muted,9.5,"center");
+  lab(cx,X(-MARGIN),T-1,"-20",col.accent,9.5,"center");
+  lab(cx,X(MARGIN),T-1,"+20",col.accent,9.5,"center");
+  const rx=R+cw2*0.07;
+  cx.save(); cx.textAlign="left";
+  cx.font="600 "+Math.round(Math.min(cw2*0.058,26))+"px "+MONO;
+  cx.fillStyle = res.equiv?col.accent:col.accent2; cx.textBaseline="middle";
+  cx.fillText(res.verdict, rx, T+22);
+  cx.restore();
+  lab(cx,rx,T+52,"observed "+res.diff.toFixed(1)+"%",col.ink,10.5);
+  lab(cx,rx,T+74,"90% CI ["+res.lo.toFixed(1)+", "+res.hi.toFixed(1)+"]",col.muted,10);
+  lab(cx,rx,T+94,"t = "+res.t.toFixed(2)+(res.sig?", significant":", not significant"),col.muted,10);
+  lab(cx,rx,T+114,NREP+" replicates, true gap "+TRUED+"%",col.muted,10);
+  lab(cx,rx,T+140,res.equiv?"margin cleared":(res.sig?"a real difference found":"nothing established"),col.accent,10.5);
+}
+function press(id,on){ document.getElementById(id).setAttribute("aria-pressed",on?"true":"false"); }
+function upd(){
+  press("n-3",NREP===3); press("n-6",NREP===6); press("n-20",NREP===20);
+  press("d-0",TRUED===0); press("d-15",TRUED===15); press("d-30",TRUED===30);
+  recompute();
+  document.getElementById("hint").textContent =
+    "n = "+NREP+", true gap "+TRUED+"%: t-test "+(res.sig?"finds a difference":"finds nothing")+
+    ", equivalence test says "+res.verdict+".";
+}
+document.getElementById("n-3").onclick=()=>{NREP=3;upd();};
+document.getElementById("n-6").onclick=()=>{NREP=6;upd();};
+document.getElementById("n-20").onclick=()=>{NREP=20;upd();};
+document.getElementById("d-0").onclick=()=>{TRUED=0;upd();};
+document.getElementById("d-15").onclick=()=>{TRUED=15;upd();};
+document.getElementById("d-30").onclick=()=>{TRUED=30;upd();};
+upd();
+
+const P = [[0.13,0.70],[0.39,0.28],[0.63,0.64],[0.88,0.26]];
+const SEG = 110;
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+const nodes = [...document.querySelectorAll(".node")];
+const kEl = document.getElementById("k"), tEl = document.getElementById("t"), dEl = document.getElementById("d");
+let W=0,H=0,path=[],sel=0,pos=0,target=0,col={};
+let last = performance.now(), dt = 1/60;
+
+function readColors(){
+  const s = getComputedStyle(document.documentElement);
+  col = {rule:s.getPropertyValue("--rule").trim(),accent:s.getPropertyValue("--accent").trim(),
+    accent2:s.getPropertyValue("--accent-2").trim(),muted:s.getPropertyValue("--muted").trim(),
+    panel:s.getPropertyValue("--panel").trim(),ink:s.getPropertyValue("--ink").trim(),
+    paper:s.getPropertyValue("--paper").trim()};
+}
+function catmull(p0,p1,p2,p3,t){
+  const t2=t*t,t3=t2*t;
+  return [0.5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),
+          0.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)];
+}
+function buildPath(){
+  path=[]; const pts=[P[0],...P,P[P.length-1]];
+  for(let i=1;i<pts.length-2;i++)
+    for(let j=0;j<SEG;j++){ const q=catmull(pts[i-1],pts[i],pts[i+1],pts[i+2],j/SEG); path.push([q[0]*W,q[1]*H]); }
+  path.push([P[P.length-1][0]*W,P[P.length-1][1]*H]);
+}
+function fitCanvas(el){
+  if(!el) return null;
+  const r = el.getBoundingClientRect();
+  if(!r.width || !r.height) return null;
+  const dpr = Math.min(window.devicePixelRatio||1,2);
+  el.width = Math.round(r.width*dpr); el.height = Math.round(r.height*dpr);
+  el.getContext("2d").setTransform(dpr,0,0,dpr,0,0);
+  return r;
+}
+function resize(){
+  const r = fitCanvas(cv); if(!r) return;
+  W = r.width; H = r.height; buildPath();
+  nodes.forEach((n,i)=>{ n.style.left=(P[i][0]*100)+"%"; n.style.top=(P[i][1]*100-(i%2?13:-13))+"%"; });
+}
+function drawStateSpace(){
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle=col.rule; ctx.lineWidth=1; ctx.beginPath();
+  for(let i=1;i<6;i++){const x=W*i/6;ctx.moveTo(x,0);ctx.lineTo(x,H);}
+  for(let i=1;i<4;i++){const y=H*i/4;ctx.moveTo(0,y);ctx.lineTo(W,y);}
+  ctx.stroke();
+  ctx.strokeStyle=col.accent; ctx.globalAlpha=.34; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(path[0][0],path[0][1]);
+  for(const pt of path) ctx.lineTo(pt[0],pt[1]);
+  ctx.stroke(); ctx.globalAlpha=1;
+  P.forEach((p,i)=>{
+    const x=p[0]*W,y=p[1]*H,on=i===sel;
+    if(on){
+      ctx.strokeStyle=col.accent; ctx.globalAlpha=.4; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.arc(x,y,13,0,Math.PI*2); ctx.stroke();
+      ctx.globalAlpha=.18; ctx.beginPath(); ctx.arc(x,y,20,0,Math.PI*2); ctx.stroke(); ctx.globalAlpha=1;
+    }
+    ctx.fillStyle=on?col.accent:col.muted; ctx.globalAlpha=on?1:.5;
+    ctx.beginPath(); ctx.arc(x,y,on?4.5:3,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1;
+  });
+  pos += (target-pos)*0.075;
+  const idx=Math.max(0,Math.min(path.length-1,Math.round(pos)));
+  const d0=path[idx];
+  ctx.fillStyle=col.panel; ctx.beginPath(); ctx.arc(d0[0],d0[1],7,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle=col.accent2; ctx.beginPath(); ctx.arc(d0[0],d0[1],4,0,Math.PI*2); ctx.fill();
+}
+function select(i){
+  sel=i; target=i*SEG;
+  const d=DATA[i]; kEl.textContent=d.k; tEl.textContent=d.t; dEl.innerHTML=d.d;
+  nodes.forEach((n,j)=>n.setAttribute("aria-current",j===i?"true":"false"));
+}
+nodes.forEach(n=>n.addEventListener("click",()=>select(+n.dataset.i)));
+cv.addEventListener("click",e=>{
+  const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  let best=-1,bd=30;
+  P.forEach((p,i)=>{const d=Math.hypot(p[0]*W-mx,p[1]*H-my); if(d<bd){bd=d;best=i;}});
+  if(best>=0) select(best);
+});
+document.getElementById("cp").addEventListener("click",async e=>{
+  const btn=e.currentTarget;
+  try{ await navigator.clipboard.writeText("augustine0521@gmail.com"); btn.textContent="copied"; }
+  catch(_){ btn.textContent="select it"; }
+  setTimeout(()=>btn.textContent="copy",1500);
+});
+const navBtns=[...document.querySelectorAll("nav button")];
+const pageEls=[1,2,3].map(i=>document.getElementById("p"+i));
+function show(p){
+  pageEls.forEach((el,i)=>{ if(el) el.hidden = (i+1)!==p; });
+  navBtns.forEach(b=>b.setAttribute("aria-current", (+b.dataset.p)===p ? "true":"false"));
+  document.getElementById("sf").innerHTML = SF[p-1];
+  if(p===1) qResize();
+  if(p===2) capResize();
+  if(p===3) resize();
+  if(location.hash !== "#"+p) history.replaceState(null,"","#"+p);
+}
+navBtns.forEach(b=>b.addEventListener("click",()=>show(+b.dataset.p)));
+document.querySelectorAll(".track>button").forEach((b,i)=>{
+  b.addEventListener("click",()=>{
+    const tr=b.parentElement, open=tr.dataset.open==="true";
+    document.querySelectorAll(".track").forEach(t=>{t.dataset.open="false";t.querySelector("button").setAttribute("aria-expanded","false");});
+    if(!open){ tr.dataset.open="true"; b.setAttribute("aria-expanded","true"); qSelect(i); }
+  });
+});
+function frame(){
+  const now=performance.now();
+  dt=Math.min(0.05,(now-last)/1000); last=now;
+  if(W) drawStateSpace();
+  qFrame(); capFrame();
+  requestAnimationFrame(frame);
+}
+readColors();
+if(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").addEventListener)
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",readColors);
+new ResizeObserver(()=>{resize();qResize();capResize();}).observe(document.body);
+window.addEventListener("resize",()=>{resize();qResize();capResize();});
+select(0);
+qSelect(0);
+const hv=parseInt((location.hash||"").slice(1),10);
+show(hv>=1&&hv<=3?hv:1);
+requestAnimationFrame(frame);
+
+
+</script>
+</body>
+</html>
